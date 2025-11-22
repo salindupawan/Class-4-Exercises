@@ -4,6 +4,7 @@ import com.stemlink.tutor.model.Mentor;
 import com.stemlink.tutor.model.Subject;
 import com.stemlink.tutor.model.Student;
 import com.stemlink.tutor.model.Booking;
+import com.stemlink.tutor.util.MentorSchedule;
 
 import java.text.DecimalFormat;
 import java.time.LocalDateTime;
@@ -151,6 +152,11 @@ public class BookingSystem {
 
         if (!BookingValidator.isValidDuration(duration)) {
             System.out.println("    ❌ Invalid duration (must be 1-4 hours)");
+            return;
+        }
+
+        if(!MentorSchedule.checkAvailability(mentorId,scheduledTime,duration)) {
+            System.out.println("    ❌ Mentor has already been booked");
             return;
         }
 
